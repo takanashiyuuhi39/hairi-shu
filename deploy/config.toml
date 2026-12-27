@@ -1,0 +1,9 @@
+[control]
+state_file = "/models/mortal.pth"
+
+[grp]
+state_file = "/models/grp.pth"
+
+[grp.network]
+hidden_size = 64
+num_layers = 2

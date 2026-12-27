@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#114b41">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1715">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>牌理集 · Hairi Shu</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/index.css?v=27">
+  <script defer src="/static/vendor/marked.min.js"></script>
+  <script defer src="/static/vendor/purify.min.js"></script>
+  <script type="module" src="/static/index.js?v=27"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="brandHome" class="brand-home" role="button" tabindex="0" title="回到首页"><img src="/static/icon.svg" alt="" width="38" height="38">牌理集</h1>
+  <span class="beta">内测版</span>
+  <div class="header-auth">
+    <button type="button" id="quotaPill" class="account-chip tabular" hidden aria-haspopup="dialog" aria-controls="accountDialog"></button>
+    <button type="button" class="text" id="authBtn">内测登录</button>
+  </div>
+</div></header>
+<nav class="app-nav" aria-label="主导航">
+  <div class="wrap app-nav-inner">
+    <button type="button" id="navHome" class="nav-tab active" aria-current="page">
+      <span class="nav-ic" data-icon="home"></span>
+      <span class="nav-label">首页</span>
+    </button>
+    <button type="button" id="navTrainer" class="nav-tab">
+      <span class="nav-ic" data-icon="practice"></span>
+      <span class="nav-label">练习</span>
+    </button>
+    <button type="button" id="navProfile" class="nav-tab">
+      <span class="nav-ic" data-icon="stats"></span>
+      <span class="nav-label">战绩</span>
+    </button>
+    <button type="button" id="navReview" class="nav-tab">
+      <span class="nav-ic" data-icon="review"></span>
+      <span class="nav-label">复盘</span>
+    </button>
+    <button type="button" id="navGuide" class="nav-tab">
+      <span class="nav-ic" data-icon="book"></span>
+      <span class="nav-label">资料</span>
+    </button>
+  </div>
+</nav>
+<section id="homeView" class="wrap home-shell">
+  <div id="homeRoot"></div>
+</section>
+<section id="labScoreView" class="wrap lab-score-shell" hidden>
+  <div id="labScoreRoot"></div>
+</section>
+<main id="reviewView" class="wrap" hidden>
+  <section class="card input">
+    <h2>新建复盘</h2>
+    <div id="reviewGateCard" class="invite-guide-card" hidden>
+      <div>
+        <strong>输入内测通行码后使用云端复盘</strong>
+        <p>「练习」与「资料」免登录即可使用；复盘与 AI 教练需凭专属内测通行码解锁。</p>
+      </div>
+      <button type="button" id="reviewGateBtn" class="primary">输入通行码</button>
+    </div>
+    <div id="clipBanner" class="clip-banner" hidden role="status">
+      <span id="clipText">检测到新牌谱，一键填入</span>
+      <div class="clip-actions">
+        <button type="button" id="clipFill" class="clip-btn-primary">填入</button>
+        <button type="button" id="clipDismiss" class="clip-btn-muted">忽略</button>
+      </div>
+    </div>
+    <form id="analysis">
+      <label for="url">雀魂牌谱</label>
+      <textarea id="url" rows="4" required maxlength="4096" placeholder="粘贴雀魂分享链接或完整分享文字" spellcheck="false"></textarea>
+      <label for="actor">起始座位</label>
+      <select id="actor">
+        <option value="-1">自动识别</option><option value="0">东家</option>
+        <option value="1">南家</option><option value="2">西家</option><option value="3">北家（仅四麻）</option>
+      </select>
+      <button class="primary" id="submit">开始复盘 <span aria-hidden="true">→</span></button>
+      <small>支持雀魂标准四麻（南/东）与三麻（南/东）</small>
+    </form>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <section class="card desk" id="desk" tabindex="-1">
+    <div id="intro">
+      <div class="hero">
+        <div class="tiles" aria-hidden="true"><i>東</i><i>發</i><i>中</i></div>
+        <div class="eyebrow">MORTAL &nbsp; / &nbsp; AI COACH</div>
+        <h2>这一手，怎么打？</h2>
+        <p>从整场牌谱中挑出最值得回看的 6 个选择，<br>逐巡分析手牌、场况和攻守取舍。</p>
+      </div>
+      <div class="guide">
+        <h3>复盘报告包含</h3>
+        <p><b>01</b>整场评分、打法一致率与最终顺位</p>
+        <p><b>02</b>实际操作与 Mortal 推荐打法对比</p>
+        <p><b>03</b>AI 教练讲解与下一场训练建议</p>
+      </div>
+    </div>
+    <div id="progress" hidden aria-live="polite">
+      <h2 id="stage"></h2><p id="elapsed"></p>
+      <ol><li>解析雀魂牌谱</li><li>Mortal 深度计算</li><li>撰写教练报告</li></ol>
+      <button id="cancel" class="secondary">取消分析</button>
+    </div>
+    <div id="report" hidden>
+      <div class="row"><h2>本局复盘</h2><button id="back" class="text">返回首页</button></div>
+      <small id="date"></small>
+      <div class="seg-tabs" role="tablist" aria-label="复盘视图">
+        <button type="button" id="tabCoach" role="tab" aria-selected="true" class="seg-tab active">教练总评</button>
+        <button type="button" id="tabTurns" role="tab" aria-selected="false" class="seg-tab">逐巡对比</button>
+      </div>
+      <div id="coachPanel">
+        <div id="stats"></div>
+        <details><summary>评分与恶手怎么算？</summary><p id="explain"></p></details>
+        <article id="markdown"></article>
+        <button id="gui" class="secondary">查看 Mortal 原始可视化牌谱 ↗</button>
+        <small id="availability"></small>
+      </div>
+      <div id="turnPanel" hidden>
+        <div id="turnRoot"></div>
+      </div>
+    </div>
+  </section>
+  <section class="card history">
+    <div class="row"><h2>我的历史复盘</h2><button class="text" id="clear">清空</button></div>
+    <div id="list"></div><small id="storageNote">仅保存在此浏览器，最多 30 条</small>
+  </section>
+  <section class="card mistakes">
+    <div class="row">
+      <h2>我的错题本</h2>
+      <div class="mistake-head-actions">
+        <span id="mistakeBadge" class="count-badge" hidden>0</span>
+        <button type="button" class="text" id="goRedo">去重做</button>
+      </div>
+    </div>
+    <div id="mistakeList"></div>
+    <small id="mistakeNote">收藏的典型巡目会保存在这里</small>
+  </section>
+</main>
+<section id="trainerView" class="wrap trainer-shell" hidden>
+  <div id="heqieRoot"></div>
+</section>
+<section id="profileView" class="wrap profile-shell" hidden>
+  <div id="profileRoot"></div>
+</section>
+<section id="guideView" class="wrap guide-shell" hidden>
+  <div id="guideRoot"></div>
+</section>
+<dialog id="gate">
+  <form id="login">
+    <div class="gate-head">
+      <h2>内测通行码</h2>
+      <button type="button" id="gateClose" class="gate-close" aria-label="关闭">×</button>
+    </div>
+    <label for="code">请输入专属内测通行码</label>
+    <input id="code" type="password" autocomplete="current-password" maxlength="128" placeholder="例如 mc_..." required>
+    <p role="alert" id="authError"></p>
+    <div class="gate-actions">
+      <button type="button" id="gateCancel" class="secondary">暂不登录</button>
+      <button type="submit" class="primary">验证并解锁</button>
+    </div>
+    <button type="button" id="logout" class="text gate-logout" hidden>退出当前通行码</button>
+    <small>「练习」与「资料」无需通行码。验证通过后仅保存在此浏览器。</small>
+  </form>
+</dialog>
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+  <div class="gate-head">
+    <h2 id="accountTitle">我的账号</h2>
+    <button type="button" id="accountClose" class="gate-close" aria-label="关闭">×</button>
+  </div>
+  <section>
+    <h3>今日剩余额度</h3>
+    <div id="accountQuota" class="account-quota-grid tabular"></div>
+    <small id="accountReset"></small>
+  </section>
+  <section id="nicknameSection">
+    <h3>自定义昵称</h3>
+    <form id="nicknameForm" class="account-nick-row">
+      <input id="nicknameInput" type="text" maxlength="16" autocomplete="nickname" placeholder="1–16 个字符，可留空" aria-label="自定义昵称">
+      <button type="submit" class="primary" id="nicknameSave">保存</button>
+    </form>
+    <p id="nicknameMsg" role="status"></p>
+  </section>
+  <button type="button" class="secondary account-admin-btn admin-entry-btn" id="adminBtn" hidden>通行码管理</button>
+  <div class="account-actions">
+    <button type="button" class="secondary" id="accountSwitch">切换账号</button>
+    <button type="button" class="secondary" id="accountLogout">退出登录</button>
+  </div>
+</dialog>
+</body>
+</html>

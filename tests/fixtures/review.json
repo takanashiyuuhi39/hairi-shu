@@ -1,0 +1,2544 @@
+{
+  "engine": "mortal",
+  "game_length": "hanchan",
+  "version": "mock",
+  "loading_time": "1ms",
+  "review_time": "1s",
+  "show_rating": true,
+  "lang": "zh",
+  "player_id": 0,
+  "mjai_log": [
+    {
+      "type": "start_game",
+      "names": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 1,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "4m",
+      "tehais": [
+        [
+          "5m",
+          "2m",
+          "4m",
+          "5s",
+          "3p",
+          "6p",
+          "9p",
+          "2s",
+          "7s",
+          "3p",
+          "9p",
+          "6m",
+          "5m"
+        ],
+        [
+          "6s",
+          "E",
+          "5p",
+          "9m",
+          "3s",
+          "S",
+          "1m",
+          "5p",
+          "4s",
+          "7m",
+          "C",
+          "F",
+          "4p"
+        ],
+        [
+          "2m",
+          "7m",
+          "N",
+          "1s",
+          "W",
+          "F",
+          "2p",
+          "9s",
+          "1p",
+          "C",
+          "E",
+          "1m",
+          "8p"
+        ],
+        [
+          "5p",
+          "1p",
+          "5s",
+          "8p",
+          "N",
+          "3m",
+          "4p",
+          "4s",
+          "N",
+          "7p",
+          "5s",
+          "2m",
+          "4p"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "1s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "2s"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "5s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "6p"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "6s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "7m"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "3m"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "3s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "3p"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "S"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "3s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "8p"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "6p"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "1p"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "C"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "3s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "3m"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "1p"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "5p"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "5m"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "5m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "5m"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "5m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "C"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "7m"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "6m"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "E"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "7s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "6s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "8p"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "E"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "F"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "4s"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "S"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "7s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "9m"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "2s"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "9m"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "6m"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "N"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "7p"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "6s"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "F"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "1s"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "4s"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "4p"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "4p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "ryukyoku",
+      "deltas": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "end_game"
+    }
+  ],
+  "split_logs": [
+    {
+      "log": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            25000,
+            25000,
+            25000,
+            25000
+          ],
+          [
+            14
+          ],
+          [],
+          [
+            15,
+            12,
+            14,
+            35,
+            23,
+            26,
+            29,
+            32,
+            37,
+            23,
+            29,
+            16,
+            15
+          ],
+          [
+            18,
+            31,
+            39,
+            29,
+            42,
+            11,
+            47,
+            13,
+            47,
+            43,
+            32,
+            41,
+            42,
+            37,
+            22,
+            46,
+            19,
+            45
+          ],
+          [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          [
+            36,
+            41,
+            25,
+            19,
+            33,
+            42,
+            11,
+            25,
+            34,
+            17,
+            47,
+            46,
+            24
+          ],
+          [
+            31,
+            35,
+            45,
+            13,
+            33,
+            21,
+            33,
+            25,
+            17,
+            11,
+            45,
+            46,
+            37,
+            19,
+            44,
+            38,
+            34,
+            43
+          ],
+          [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          [
+            12,
+            17,
+            44,
+            31,
+            43,
+            46,
+            22,
+            39,
+            21,
+            47,
+            41,
+            11,
+            28
+          ],
+          [
+            38,
+            26,
+            36,
+            33,
+            28,
+            18,
+            13,
+            15,
+            16,
+            37,
+            36,
+            18,
+            19,
+            38,
+            27,
+            31,
+            24
+          ],
+          [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          [
+            25,
+            21,
+            35,
+            28,
+            44,
+            13,
+            24,
+            34,
+            44,
+            27,
+            35,
+            12,
+            24
+          ],
+          [
+            32,
+            18,
+            17,
+            23,
+            26,
+            39,
+            21,
+            15,
+            41,
+            22,
+            28,
+            34,
+            32,
+            16,
+            36,
+            43,
+            22
+          ],
+          [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          [
+            "流局",
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "name": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rule": {
+        "disp": "玉の間南喰赤",
+        "aka51": 1,
+        "aka52": 1,
+        "aka53": 1
+      }
+    }
+  ],
+  "review": {
+    "total_reviewed": 18,
+    "total_matches": 10,
+    "rating": 0.6032111111111113,
+    "temperature": 1,
+    "model_tag": "synthetic",
+    "relative_phi_matrix": [],
+    "kyokus": [
+      {
+        "kyoku": 0,
+        "honba": 0,
+        "relative_scores": [
+          25000,
+          25000,
+          25000,
+          25000
+        ],
+        "end_status": [
+          {
+            "type": "ryukyoku",
+            "deltas": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "entries": [
+          {
+            "junme": 1,
+            "tiles_left": 69,
+            "last_actor": 0,
+            "tile": "8m",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "8m"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "8m",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "8m",
+                  "tsumogiri": true
+                },
+                "q_value": 0.38,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 2,
+            "tiles_left": 65,
+            "last_actor": 0,
+            "tile": "1s",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "1s"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "1s",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "1s",
+                  "tsumogiri": true
+                },
+                "q_value": -0.4,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 3,
+            "tiles_left": 61,
+            "last_actor": 0,
+            "tile": "9s",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "9s"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "9s",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "9s",
+                  "tsumogiri": true
+                },
+                "q_value": 0.1,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 4,
+            "tiles_left": 57,
+            "last_actor": 0,
+            "tile": "9p",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "9p"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "9p",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "9p",
+                  "tsumogiri": true
+                },
+                "q_value": 0.2,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 5,
+            "tiles_left": 53,
+            "last_actor": 0,
+            "tile": "S",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "S"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "S",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "S",
+                  "tsumogiri": true
+                },
+                "q_value": -0.2,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 6,
+            "tiles_left": 49,
+            "last_actor": 0,
+            "tile": "1m",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "1m"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "1m",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "1m",
+                  "tsumogiri": true
+                },
+                "q_value": -0.3,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 7,
+            "tiles_left": 45,
+            "last_actor": 0,
+            "tile": "C",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "C"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "C",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "C",
+                  "tsumogiri": true
+                },
+                "q_value": 0.3,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 8,
+            "tiles_left": 41,
+            "last_actor": 0,
+            "tile": "3m",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "3m"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "5m",
+              "tsumogiri": false
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "3m",
+              "tsumogiri": true
+            },
+            "is_equal": false,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "3m",
+                  "tsumogiri": true
+                },
+                "q_value": -0.1,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 1
+          },
+          {
+            "junme": 9,
+            "tiles_left": 37,
+            "last_actor": 0,
+            "tile": "C",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "C"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "C",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "C",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "C",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 10,
+            "tiles_left": 33,
+            "last_actor": 0,
+            "tile": "W",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "W"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "W",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "W",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "W",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 11,
+            "tiles_left": 29,
+            "last_actor": 0,
+            "tile": "2s",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "2s"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "2s",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "2s",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2s",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 12,
+            "tiles_left": 25,
+            "last_actor": 0,
+            "tile": "E",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "E"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "E",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "E",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "E",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 13,
+            "tiles_left": 21,
+            "last_actor": 0,
+            "tile": "S",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "S"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "S",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "S",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "S",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 14,
+            "tiles_left": 17,
+            "last_actor": 0,
+            "tile": "7s",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "7s"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "7s",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "7s",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "7s",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 15,
+            "tiles_left": 13,
+            "last_actor": 0,
+            "tile": "2p",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "2p"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "2p",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "2p",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2p",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 16,
+            "tiles_left": 9,
+            "last_actor": 0,
+            "tile": "F",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "F"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "F",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "F",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "F",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 17,
+            "tiles_left": 5,
+            "last_actor": 0,
+            "tile": "9m",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "9m"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "9m",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "9m",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "9m",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          },
+          {
+            "junme": 18,
+            "tiles_left": 1,
+            "last_actor": 0,
+            "tile": "P",
+            "state": {
+              "tehai": [
+                "5m",
+                "2m",
+                "4m",
+                "5s",
+                "3p",
+                "6p",
+                "9p",
+                "2s",
+                "7s",
+                "3p",
+                "9p",
+                "6m",
+                "5m",
+                "P"
+              ],
+              "fuuros": []
+            },
+            "at_self_chi_pon": false,
+            "at_self_riichi": false,
+            "at_opponent_kakan": false,
+            "expected": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "P",
+              "tsumogiri": true
+            },
+            "actual": {
+              "type": "dahai",
+              "actor": 0,
+              "pai": "P",
+              "tsumogiri": true
+            },
+            "is_equal": true,
+            "details": [
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "P",
+                  "tsumogiri": true
+                },
+                "q_value": 0.5,
+                "prob": 0.6
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "5m",
+                  "tsumogiri": false
+                },
+                "q_value": 0.5,
+                "prob": 0.3
+              },
+              {
+                "action": {
+                  "type": "dahai",
+                  "actor": 0,
+                  "pai": "2m",
+                  "tsumogiri": false
+                },
+                "q_value": -0.5,
+                "prob": 0.1
+              }
+            ],
+            "shanten": 3,
+            "at_furiten": false,
+            "actual_index": 0
+          }
+        ]
+      }
+    ]
+  }
+}
