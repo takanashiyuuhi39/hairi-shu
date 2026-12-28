@@ -70,6 +70,11 @@ components separately and comply with their respective licenses.
      License: MIT License (see `static/vendor/i18next.LICENSE`)
      https://github.com/i18next/i18next
 
+   - qrcode-generator 2.0.4 (`static/vendor/qrcode.min.js`, minified ES module)
+     Copyright (c) 2009 Kazuhiko Arase
+     License: MIT License (see `static/vendor/qrcode.LICENSE`)
+     https://github.com/kazuhikoarase/qrcode-generator
+
 5. Original Puzzle Bank
    - `static/heqie_bank.js` (100 curated tactical heqie puzzles)
      License: MIT License

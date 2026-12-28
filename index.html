@@ -8,13 +8,52 @@
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1715">
   <meta name="mobile-web-app-capable" content="yes">
   <title>牌理集 · Hairi Shu</title>
+  <style>
+    .load-notice{position:fixed;z-index:1000;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(90vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#103e36;color:#fff;border:1px solid #ffffff60;border-radius:14px;box-shadow:0 4px 20px #001b1940;font:500 14px/1.6 system-ui,sans-serif}
+    .load-notice:has(~ .load-notice){display:none}
+    .load-notice button{background:#f4d88d;color:#103e36;border:none;border-radius:8px;white-space:nowrap;padding:8px 12px;font-weight:bold;cursor:pointer}
+  </style>
+  <script>
+    // Start before the module graph loads. The notice is only mounted on slow paths.
+    window.hairiWait = function (label) {
+      const notice = document.createElement('div');
+      notice.className = 'load-notice';
+      notice.setAttribute('role','status');
+      notice.setAttribute('aria-live','polite');
+      let host = document.documentElement;
+      function show(message, retry) {
+        notice.textContent = label + message;
+        if (retry) {
+          const button = document.createElement('button');
+          button.textContent = '重新加载';
+          button.onclick = () => location.reload();
+          notice.append(button);
+        }
+        host.append(notice);
+      }
+      const slow = setTimeout(() => show('。首次加载或服务唤醒可能需要几秒，无需反复刷新。'), 2800);
+      const timeout = setTimeout(() => show('。等待时间较长，可能遇到网络波动或服务超时。', true), 16000);
+      function stop() {
+        clearTimeout(slow);
+        clearTimeout(timeout);
+        notice.remove();
+      }
+      return {
+        stop,
+        moveTo(target) { host = target; if (notice.isConnected) host.append(notice); },
+        fail() { stop(); show('时遇到问题，请检查网络后重试。', true); },
+      };
+    };
+    window.hairiStartup = window.hairiWait('正在加载牌理集');
+  </script>
   <link rel="icon" href="/static/icon.svg">
   <link rel="apple-touch-icon" href="/static/icon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/static/index.css?v=27">
+  <link rel="stylesheet" href="/static/index.css?v=29">
+  <link rel="stylesheet" href="/static/hairi_card.css">
   <script defer src="/static/vendor/marked.min.js"></script>
   <script defer src="/static/vendor/purify.min.js"></script>
-  <script type="module" src="/static/index.js?v=27"></script>
+  <script type="module" src="/static/index.js?v=29"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -106,7 +145,7 @@
       <button id="cancel" class="secondary">取消分析</button>
     </div>
     <div id="report" hidden>
-      <div class="row"><h2>本局复盘</h2><button id="back" class="text">返回首页</button></div>
+      <div class="row hc-actions"><h2>本局复盘</h2><button id="reviewCard" class="text">生成战报卡</button><button id="back" class="text">返回首页</button></div>
       <small id="date"></small>
       <div class="seg-tabs" role="tablist" aria-label="复盘视图">
         <button type="button" id="tabCoach" role="tab" aria-selected="true" class="seg-tab active">教练总评</button>

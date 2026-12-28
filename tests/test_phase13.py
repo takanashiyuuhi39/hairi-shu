@@ -197,10 +197,10 @@ def test_phase13_cache_v22_and_protected_files():
     turn_js = (ROOT / "static/turn_view.js").read_text("utf-8")
     index_js = (ROOT / "static/index.js").read_text("utf-8")
 
-    assert "/static/index.css?v=27" in html
-    assert "/static/index.js?v=27" in html
-    assert "const CACHE_NAME = 'mjai-shell-v27';" in sw
-    assert len(DEPLOY_FILES) == 104
+    assert "/static/index.css?v=29" in html
+    assert "/static/index.js?v=29" in html
+    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
+    assert len(DEPLOY_FILES) == 110
     assert "static/tiles_png/tiles_sprite.png" in DEPLOY_FILES
     assert "static/tiles_png/Haku.png" not in DEPLOY_FILES
     assert "!static/tiles_png/*.png" in (ROOT / ".gcloudignore").read_text("utf-8")

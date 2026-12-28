@@ -90,4 +90,4 @@ def test_dark_mode_meta_css_and_sw_version():
     assert ".tile img{color-scheme:light;" in css
     assert "--chart-line:#4fd1b0" in css
 
-    assert "const CACHE_NAME = 'mjai-shell-v27';" in sw
+    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw

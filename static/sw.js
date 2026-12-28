@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mjai-shell-v27';
+const CACHE_NAME = 'mjai-shell-v29';
 const TILE_SVGS = [
   'Back.svg', 'Chun.svg', 'Front.svg', 'Haku.svg', 'Hatsu.svg',
   'Man1.svg', 'Man2.svg', 'Man3.svg', 'Man4.svg', 'Man5-Dora.svg',
@@ -37,6 +37,11 @@ const SHELL_ASSETS = [
   '/static/guide_view.js',
   '/static/admin_view.js',
   '/static/home_view.js',
+  '/static/hairi_card.css',
+  '/static/hairi_card.js',
+  '/static/hairi_card_data.js',
+  '/static/hairi_card_render.js',
+  '/static/vendor/qrcode.min.js',
   '/static/photo_score_view.js',
   '/static/icon.svg',
   '/static/icon-192.png',

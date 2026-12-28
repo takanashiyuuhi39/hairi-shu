@@ -96,6 +96,17 @@ export function createHomeView(container, hooks = {}) {
     hero.append(ctaRow);
     wrap.append(hero);
 
+    const cardBtn = el(doc, 'button', 'hc-open');
+    cardBtn.type = 'button';
+    cardBtn.append(
+      el(doc, 'span', 'hc-mark', '發'),
+      el(doc, 'strong', '', '雀士出卡机'),
+      el(doc, 'span', 'hc-new', 'NEW'),
+      el(doc, 'span', 'hc-action', '抽今日雀运卡 →'),
+    );
+    cardBtn.addEventListener('click', () => hooks.onCard?.());
+    wrap.append(cardBtn);
+
     // 2. Bento 2x2 Core Modules Grid
     const bento = el(doc, 'section', 'home-bento-grid');
     bento.setAttribute('aria-label', '核心功能');

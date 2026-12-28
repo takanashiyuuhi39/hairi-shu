@@ -495,7 +495,7 @@ def test_profile_api_lifecycle_auth_and_cooldown(tmp_path):
             # Service worker includes profile_view.js & version v15
             sw = await client.get("/sw.js")
             assert sw.status_code == 200
-            assert "mjai-shell-v27" in sw.text and "profile_view.js" in sw.text
+            assert "mjai-shell-v29" in sw.text and "profile_view.js" in sw.text
 
     asyncio.run(run())
 

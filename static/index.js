@@ -564,7 +564,23 @@ const photoScoreView = createPhotoScoreView($('labScoreRoot'), {
   },
 });
 
+let cardLoading = false;
+async function openHairiCard(options) {
+  if (cardLoading || document.querySelector('.hc-dialog')) return;
+  cardLoading = true;
+  const wait = window.hairiWait('正在生成卡片');
+  try {
+    const { openCard } = await import('./hairi_card.js');
+    openCard(options, wait);
+  } catch {
+    wait.fail();
+  } finally {
+    cardLoading = false;
+  }
+}
+
 const homeView = createHomeView($('homeRoot'), {
+  onCard: () => openHairiCard(),
   getMistakeCount: () => mistakes.length,
   getLatestReplay: () => {
     const list = storageEnabled ? serverRows : rows;
@@ -597,6 +613,8 @@ function getExistingReplayId(uuid, seat) {
 }
 
 const profileView = createProfileView($('profileRoot'), {
+  onCard: (profile, scope) => openHairiCard({profile, scope}),
+  hasReplay: () => Boolean(rows.length || serverRows.length || activeRow?.summary || extractPaipuUrl($('url').value)),
   apiJson,
   isAuthed,
   openAuthGate: () => openAuthGate(),
@@ -998,6 +1016,7 @@ function renderMistakes() {
 
 $('clear').onclick = () => { if (confirm('清空此浏览器的全部历史复盘？')) update([]); };
 $('back').onclick = () => { show('intro'); window.scrollTo(0,0); };
+$('reviewCard').onclick = () => openHairiCard({row:activeRow});
 
 function render(row, reviewData = null, paipuData = null, initialTurnKey = null, defaultTab = null) {
   activeRow = { ...row, _review: reviewData, _paipu: paipuData };
@@ -1154,11 +1173,13 @@ updateAuthUi();
 const inviteToken = consumeInviteParam();
 const sharedImported = consumeShareTarget();
 switchAppView(sharedImported ? 'review' : readSavedTab(), 'efficiency', null, true);
+window.hairiStartup.stop();
+const sessionWait = window.hairiWait('正在连接服务');
 if (inviteToken) {
-  verify(inviteToken, { silent: false, fromInvite: true });
+  verify(inviteToken, { silent: false, fromInvite: true }).finally(sessionWait.stop);
 } else if (code) {
-  verify(code, { silent: true });
+  verify(code, { silent: true }).finally(sessionWait.stop);
 } else {
   // Check once silently in case the server runs in open local mode without ACCESS_CODE.
-  verify('', { silent: true });
+  verify('', { silent: true }).finally(sessionWait.stop);
 }

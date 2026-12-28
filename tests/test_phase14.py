@@ -193,10 +193,10 @@ def test_phase14_5tab_allowlists_and_protected_files():
         assert nav_id in html
     assert 'id="homeView" class="wrap home-shell">' in html
     assert 'id="labScoreView" class="wrap lab-score-shell" hidden' in html
-    assert "/static/index.css?v=27" in html
-    assert "/static/index.js?v=27" in html
+    assert "/static/index.css?v=29" in html
+    assert "/static/index.js?v=29" in html
 
-    assert "const CACHE_NAME = 'mjai-shell-v27';" in sw
+    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
     assert "/static/home_view.js" in sw
     assert "/static/photo_score_view.js" in sw
     assert "/static/tiles_png/tiles_sprite.png?v=26" in sw
@@ -204,7 +204,7 @@ def test_phase14_5tab_allowlists_and_protected_files():
 
     assert "static/home_view.js" in DEPLOY_FILES
     assert "static/photo_score_view.js" in DEPLOY_FILES
-    assert len(DEPLOY_FILES) == 104
+    assert len(DEPLOY_FILES) == 110
 
     for name in (".gcloudignore", ".dockerignore"):
         lines = {ln.strip() for ln in (ROOT / name).read_text("utf-8").splitlines()}

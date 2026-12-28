@@ -18,11 +18,11 @@ def test_phase7_4tab_nav_assets_and_allowlists():
     assert 'id="guideView"' in html
     assert 'id="guideRoot"' in html
     assert 'data-icon="book"' in html
-    assert "/static/index.css?v=27" in html
-    assert "/static/index.js?v=27" in html
+    assert "/static/index.css?v=29" in html
+    assert "/static/index.js?v=29" in html
 
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    assert "mjai-shell-v27" in sw
+    assert "mjai-shell-v29" in sw
     assert "/static/guide_data.js" in sw
     assert "/static/guide_view.js" in sw
 
@@ -34,7 +34,7 @@ def test_phase7_4tab_nav_assets_and_allowlists():
     assert "static/guide_data.js" in DEPLOY_FILES
     assert "static/guide_view.js" in DEPLOY_FILES
     assert "static/admin_view.js" in DEPLOY_FILES
-    assert len(DEPLOY_FILES) == 104
+    assert len(DEPLOY_FILES) == 110
 
     guide_view = (ROOT / "static/guide_view.js").read_text("utf-8")
     for label in ("新手向", "进阶向", "点数速查", "入门与役种", "术语速搜"):

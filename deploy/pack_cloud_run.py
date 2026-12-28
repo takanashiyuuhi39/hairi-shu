@@ -57,6 +57,10 @@ DEPLOY_FILES = [
     "static/guide_view.js",
     "static/admin_view.js",
     "static/home_view.js",
+    "static/hairi_card.css",
+    "static/hairi_card.js",
+    "static/hairi_card_data.js",
+    "static/hairi_card_render.js",
     "static/photo_score_view.js",
     "static/clipboard_guard.js",
     "static/trainer_filters.js",
@@ -107,6 +111,8 @@ DEPLOY_FILES = [
     "static/vendor/marked.LICENSE",
     "static/vendor/marked.min.js",
     "static/vendor/purify.min.js",
+    "static/vendor/qrcode.min.js",
+    "static/vendor/qrcode.LICENSE",
     "tests/tensoul.test.cjs",
 ]
 FORBIDDEN_TOKENS = (

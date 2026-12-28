@@ -16,14 +16,14 @@ def test_phase11b_cache_packaging_and_wiring():
     gcloud = (ROOT / ".gcloudignore").read_text("utf-8")
     docker = (ROOT / ".dockerignore").read_text("utf-8")
 
-    assert "/static/index.css?v=27" in html
-    assert "/static/index.js?v=27" in html
-    assert "const CACHE_NAME = 'mjai-shell-v27';" in sw
+    assert "/static/index.css?v=29" in html
+    assert "/static/index.js?v=29" in html
+    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
     assert "'/static/replay_timeline.js'" in sw
     assert "static/replay_timeline.js" in DEPLOY_FILES
     assert "!static/replay_timeline.js" in gcloud
     assert "!static/replay_timeline.js" in docker
-    assert len(DEPLOY_FILES) == 104
+    assert len(DEPLOY_FILES) == 110
 
     # Phase 12: isolated fullscreen landscape replay + wall view + playback cleanup
     assert "buildRoundTimeline" in turn_js

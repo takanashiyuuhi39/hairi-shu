@@ -540,9 +540,9 @@ def test_frontend_phase9_wiring():
     pv = (ROOT / "static/profile_view.js").read_text("utf-8")
     sw = (ROOT / "static/sw.js").read_text("utf-8")
 
-    assert "/static/index.css?v=27" in html
-    assert "/static/index.js?v=27" in html
-    assert "mjai-shell-v27" in sw
+    assert "/static/index.css?v=29" in html
+    assert "/static/index.js?v=29" in html
+    assert "mjai-shell-v29" in sw
     assert 'id="quotaPill"' in html
     assert 'id="authBtn"' in html
     assert 'id="reviewGateCard"' in html

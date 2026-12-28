@@ -672,6 +672,12 @@ export function createProfileView(root, deps) {
     }
 
     const stats = resolved.stats;
+    if (stats || p.recent_matches?.length || p.recent_ranks?.length) {
+      const share = el('button', 'text', '晒一张战报卡');
+      share.type = 'button';
+      share.addEventListener('click', () => deps.onCard?.(p, resolved));
+      card.append(share);
+    }
     const tags = Array.isArray(stats?.style_tags) && stats.style_tags.length ? stats.style_tags : (p.style_tags || []);
     if (tags.length) {
       const tagRow = el('div', 'style-tags');
@@ -818,6 +824,19 @@ export function createProfileView(root, deps) {
     return card;
   }
 
+  function renderCardEntry() {
+    const card = el('section', 'hc-entry');
+    const hasHistory = deps.hasReplay?.() || state.mortalTrend?.total_replays > 0 ||
+      state.mortalTrend?.sample_count > 0;
+    const empty = !state.loading && !state.error && !state.profile && !hasHistory;
+    const btn = el('button', 'text', empty ? '先抽今日雀运卡 →' : '抽今日雀运卡 →');
+    btn.type = 'button';
+    btn.addEventListener('click', () => deps.onCard?.());
+    card.append(el('strong', '', '雀士出卡机'), btn);
+    if (empty) card.append(el('p', '', '绑定 8 位好友 ID 或导入牌谱完成复盘，即可生成真实牌局战报卡。'));
+    return card;
+  }
+
   function renderLockedCard() {
     const card = el('section', 'card profile-card invite-guide-card');
     const wrap = el('div', '');
@@ -835,6 +854,7 @@ export function createProfileView(root, deps) {
   function render() {
     root.replaceChildren();
     const inner = el('div', 'profile-inner');
+    inner.append(renderCardEntry());
     if (deps.isAuthed && !deps.isAuthed()) {
       inner.append(renderLockedCard());
       root.append(inner);
