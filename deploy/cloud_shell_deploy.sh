@@ -185,7 +185,7 @@ gc run deploy "$service" --image="$image" --region="$REGION" --service-account="
   --execution-environment=gen2 --port=8080 --cpu=2 --memory=4Gi \
   --min-instances=0 --max-instances=1 --concurrency=2 --timeout=300s \
   --cpu-throttling --no-allow-unauthenticated "${mount[@]}" \
-  --set-env-vars="MJS_BASE=https://game.maj-soul.com/1,LLM_BASE_URL=$LLM_BASE_URL,LLM_MODEL=$LLM_MODEL,MORTAL_CONCURRENCY=1" \
+  --update-env-vars="MJS_BASE=https://game.maj-soul.com/1,LLM_BASE_URL=$LLM_BASE_URL,LLM_MODEL=$LLM_MODEL,MORTAL_CONCURRENCY=1" \
   --update-secrets="$secret_refs" "${remove_old[@]}"
 
 url=$(gc run services describe "$service" --region="$REGION" --format='value(status.url)')
