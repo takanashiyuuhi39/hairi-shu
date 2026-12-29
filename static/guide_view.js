@@ -92,6 +92,8 @@ export function createGuideView(container) {
 
   function renderPillGroup(doc, labelText, options, currentVal, onPick, extraClass = '') {
     const group = el(doc, 'div', `calc-group${extraClass ? ' ' + extraClass : ''}`);
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', labelText);
     group.append(el(doc, 'small', 'calc-label', labelText));
     const row = el(doc, 'div', 'calc-pills');
     for (const [val, txt] of options) {
@@ -107,9 +109,8 @@ export function createGuideView(container) {
 
   function renderScoreSub(doc, wrap) {
     // 1. Interactive Score Calculator
-    const calcCard = el(doc, 'div', 'card guide-card');
+    const calcCard = el(doc, 'div', 'card guide-card calculator');
     calcCard.append(el(doc, 'h2', '', '交互式点数计算器'));
-    calcCard.append(el(doc, 'small', 'guide-sub', '雀魂标准非切上满贯口径，单手点选即时换算'));
 
     const toggleRow = el(doc, 'div', 'calc-toggle-row');
     toggleRow.append(
@@ -119,7 +120,7 @@ export function createGuideView(container) {
     calcCard.append(toggleRow);
 
     calcCard.append(
-      renderPillGroup(doc, '番数', HAN_OPTIONS, calcHan, v => { calcHan = v; render(); }),
+      renderPillGroup(doc, '番数', HAN_OPTIONS, calcHan, v => { calcHan = v; render(); }, 'han-options'),
       renderPillGroup(
         doc,
         calcHan >= 5 ? '符数（满贯及以上不计符）' : '符数',
@@ -149,14 +150,16 @@ export function createGuideView(container) {
       if (score.limit) {
         tags.append(el(doc, 'span', 'badge badge-brilliant', score.limit));
       } else if ((calcFu === 30 && calcHan === 4) || (calcFu === 60 && calcHan === 3)) {
-        tags.append(el(doc, 'span', 'badge badge-inaccuracy', '非切上（雀魂标准）'));
+        tags.append(el(doc, 'span', 'badge badge-inaccuracy', '非切上'));
       }
+      const han = {6:'6–7', 8:'8–10', 11:'11–12', 13:'13+'}[calcHan] ?? calcHan;
+      tags.prepend(el(doc, 'span', '', calcHan >= 5 ? `${han}番` : `${han}番 ${calcFu}符`));
       resBox.append(tags);
-      resBox.append(el(doc, 'div', 'calc-score-big tabular', score.display));
+      resBox.append(el(doc, 'div', 'calc-score-big tabular', score.total.toLocaleString() + ' 点'));
 
       const meta = el(doc, 'div', 'calc-meta tabular');
       meta.append(el(doc, 'span', '', `基本点 ${score.base}`));
-      meta.append(el(doc, 'span', '', `总计收入 ${score.total.toLocaleString()} 点`));
+      meta.append(el(doc, 'span', '', calcTsumo ? (calcDealer ? `每家支付 ${score.display.split(' ')[0]}` : `闲家 / 庄家支付 ${score.display}`) : `放铳者支付 ${score.display}`));
       if (calcHonba > 0) {
         meta.append(
           el(
@@ -169,7 +172,8 @@ export function createGuideView(container) {
       }
       resBox.append(meta);
     }
-    calcCard.append(resBox);
+    resBox.setAttribute('role', 'status');
+    calcCard.insertBefore(resBox, toggleRow);
     wrap.append(calcCard);
 
     // 2. Standard Quick Reference Table

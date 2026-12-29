@@ -20,11 +20,11 @@ def test_phase7_nav_assets_and_allowlists():
     assert 'id="guideView"' in html
     assert 'id="guideRoot"' in html
     assert 'data-icon="book"' in html
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
 
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    assert "mjai-shell-v31" in sw
+    assert "mjai-shell-v32" in sw
     assert "/static/guide_data.js" in sw
     assert "/static/guide_view.js" in sw
 

@@ -656,7 +656,8 @@ export function createProfileView(root, deps) {
     const metaParts = [];
     if (p.friend_id) metaParts.push(`好友ID ${p.friend_id}`);
     else if (p.account_id) metaParts.push(`ID ${p.account_id}`);
-    if (p.fetched_at) metaParts.push(`快照 ${fmtTime(p.fetched_at)}`);
+    const snapshotTime = fmtTime(p.fetched_at);
+    if (snapshotTime) metaParts.push(`快照 ${snapshotTime}`);
     if (metaParts.length) titleWrap.append(el('small', 'tabular', metaParts.join(' · ')));
 
     const levelWrap = el('div', 'profile-level-wrap');
@@ -668,8 +669,10 @@ export function createProfileView(root, deps) {
     }
     const switchBtn = btnWithIcon('text switch-btn', 'sliders', '切换');
     switchBtn.addEventListener('click', () => openSheet());
-    levelWrap.append(switchBtn);
-    head.append(titleWrap, levelWrap);
+    titleWrap.insertBefore(levelWrap, nameRow.nextSibling);
+    const actionsHead = el('div', 'identity-actions');
+    actionsHead.append(switchBtn);
+    head.append(titleWrap, actionsHead);
     card.append(head);
 
     const resolved = resolveActiveScope(p);
@@ -684,15 +687,23 @@ export function createProfileView(root, deps) {
         });
         pills.append(pill);
       }
+      const fade = () => pills.classList.toggle('more-rooms',
+        pills.scrollLeft + pills.clientWidth < pills.scrollWidth - 1);
+      pills.addEventListener('scroll', fade, {passive:true});
       card.append(pills);
+      requestAnimationFrame(() => {
+        const active = pills.querySelector('.active');
+        if (active) pills.scrollLeft = active.offsetLeft - pills.clientWidth / 2 + active.offsetWidth / 2;
+        fade();
+      });
     }
 
     const stats = resolved.stats;
     if (stats || p.recent_matches?.length || p.recent_ranks?.length) {
-      const share = el('button', 'text', '晒一张战报卡');
+      const share = btnWithIcon('share-report', 'card', '晒战报卡');
       share.type = 'button';
       share.addEventListener('click', () => deps.onCard?.(p, resolved));
-      card.append(share);
+      actionsHead.append(share);
     }
     const tags = Array.isArray(stats?.style_tags) && stats.style_tags.length ? stats.style_tags : (p.style_tags || []);
     if (tags.length) {
@@ -845,11 +856,12 @@ export function createProfileView(root, deps) {
     const hasHistory = deps.hasReplay?.() || state.mortalTrend?.total_replays > 0 ||
       state.mortalTrend?.sample_count > 0;
     const empty = !state.loading && !state.error && !state.profile && !hasHistory;
-    const btn = el('button', 'text', empty ? '先抽今日雀运卡 →' : '抽今日雀运卡 →');
+    if (!empty) return null;
+    const btn = el('button', 'text', '先抽今日雀运卡 →');
     btn.type = 'button';
     btn.addEventListener('click', () => deps.onCard?.());
     card.append(el('strong', '', '雀士出卡机'), btn);
-    if (empty) card.append(el('p', '', '绑定 8 位好友 ID 或导入牌谱完成复盘，即可生成真实牌局战报卡。'));
+    card.append(el('p', '', '绑定 8 位好友 ID 或导入牌谱完成复盘，即可生成真实牌局战报卡。'));
     return card;
   }
 
@@ -870,7 +882,8 @@ export function createProfileView(root, deps) {
   function render() {
     root.replaceChildren();
     const inner = el('div', 'profile-inner');
-    inner.append(renderCardEntry());
+    const entry = renderCardEntry();
+    if (entry) inner.append(entry);
     if (deps.isAuthed && !deps.isAuthed()) {
       inner.append(renderLockedCard());
       root.append(inner);

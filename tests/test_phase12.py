@@ -109,9 +109,9 @@ def test_phase12_ui_paste_removed_and_cache_v21():
     assert "silentReadClipboard" in index_js
 
     # Cache v21 & packaging count
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
-    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
+    assert "const CACHE_NAME = 'mjai-shell-v32';" in sw
     assert len(DEPLOY_FILES) == 119
 
     # Portrait restored (no 4dir/rotator/open-hands-strip) & isolated landscape namespace

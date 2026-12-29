@@ -11,8 +11,8 @@ export function savedPage(value) {
 async function cacheSummary() {
   try {
     if (!('serviceWorker' in navigator && 'caches' in window)) return '此环境不支持离线缓存';
-    const ready = navigator.serviceWorker.controller && await caches.has('mjai-shell-v31');
-    const entries = ready ? await (await caches.open('mjai-shell-v31')).keys() : [];
+    const ready = navigator.serviceWorker.controller && await caches.has('mjai-shell-v32');
+    const entries = ready ? await (await caches.open('mjai-shell-v32')).keys() : [];
     let summary = entries.length ? `已缓存 ${entries.length} 项应用资源` : '本版本缓存尚未就绪';
     const estimate = await navigator.storage?.estimate?.().catch(() => null);
     if (Number.isFinite(estimate?.usage)) summary += ` · 本站占用约 ${(estimate.usage / 1048576).toFixed(1)} MB`;

@@ -352,15 +352,15 @@ def test_phase4_assets_allowlists_nav_and_dockerfile():
     assert 'id="profileView" class="wrap profile-shell" hidden' in html
 
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    assert "mjai-shell-v31" in sw
+    assert "mjai-shell-v32" in sw
     assert "/static/icons.js" in sw
     assert "/static/charts.js" in sw
     assert "/static/heqie_bank.js" in sw
     assert "/static/guide_data.js" in sw
     assert "/static/guide_view.js" in sw
     assert "isNetworkFirstCodeAsset" in sw
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
 
     for name in (".gcloudignore", ".dockerignore"):
         lines = {ln.strip() for ln in (ROOT / name).read_text("utf-8").splitlines()}

@@ -186,9 +186,9 @@ def test_phase11a_frontend_wiring_cache_and_packaging():
     docker = (ROOT / ".dockerignore").read_text("utf-8")
 
     # v19 cache & 100-file packaging
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
-    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
+    assert "const CACHE_NAME = 'mjai-shell-v32';" in sw
     for asset in ("clipboard_guard.js", "trainer_filters.js"):
         assert f"'/static/{asset}'" in sw
         assert f"static/{asset}" in DEPLOY_FILES

@@ -30,10 +30,10 @@ def test_phase9_1_cache_packaging_and_static_serving():
     gcloud = (ROOT / ".gcloudignore").read_text("utf-8")
     docker = (ROOT / ".dockerignore").read_text("utf-8")
 
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
     assert 'id="adminBtn" hidden' in html
-    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
+    assert "const CACHE_NAME = 'mjai-shell-v32';" in sw
     assert "'/static/admin_view.js'" in sw
     assert "!static/admin_view.js" in gcloud
     assert "!static/admin_view.js" in docker

@@ -16,7 +16,7 @@ export function initAbout(root, back) {
     <button type="button" class="text sub-back">返回</button>
     <section class="card about-brand">
       <h2>关于 · 牌理集</h2>
-      <strong>HAIRI SHU　/　UI 2.1　·　PWA v31</strong>
+      <strong>HAIRI SHU　/　UI 2.2　·　PWA v32</strong>
       <p>从每日牌效练习到逐巡复盘，陪你打磨每一手立直麻将。</p>
       <div><a href="https://github.com/takanashiyuuhi39/hairi-shu" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
       <a href="https://github.com/takanashiyuuhi39/hairi-shu/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a></div>

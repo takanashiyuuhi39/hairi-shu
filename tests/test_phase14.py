@@ -195,14 +195,14 @@ def test_phase14_5tab_allowlists_and_protected_files():
     assert 'data-route="guide"' in html and 'id="sideDrawer"' in html
     assert 'id="homeView" class="wrap home-shell">' in html
     assert 'id="labScoreView" class="wrap lab-score-shell" hidden' in html
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
 
-    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
+    assert "const CACHE_NAME = 'mjai-shell-v32';" in sw
     assert "/static/home_view.js" in sw
     assert "/static/photo_score_view.js" in sw
     assert "/static/tiles_png/tiles_sprite.png?v=26" in sw
-    assert "/static/app_shell.css?v=31" in html
+    assert "/static/app_shell.css?v=32" in html
     assert "repeat(5,minmax(0,1fr))" in css
     assert "env(safe-area-inset-bottom" in css and "padding-bottom:var(--clearance)" in css
 

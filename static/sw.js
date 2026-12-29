@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mjai-shell-v31';
+const CACHE_NAME = 'mjai-shell-v32';
 const TILE_SVGS = [
   'Back.svg', 'Chun.svg', 'Front.svg', 'Haku.svg', 'Hatsu.svg',
   'Man1.svg', 'Man2.svg', 'Man3.svg', 'Man4.svg', 'Man5-Dora.svg',

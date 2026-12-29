@@ -57,12 +57,12 @@
   <link rel="icon" href="/static/icon.svg">
   <link rel="apple-touch-icon" href="/static/icon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/static/index.css?v=31">
+  <link rel="stylesheet" href="/static/index.css?v=32">
   <link rel="stylesheet" href="/static/hairi_card.css">
-  <link rel="stylesheet" href="/static/app_shell.css?v=31">
+  <link rel="stylesheet" href="/static/app_shell.css?v=32">
   <script defer src="/static/vendor/marked.min.js"></script>
   <script defer src="/static/vendor/purify.min.js"></script>
-  <script type="module" src="/static/index.js?v=31"></script>
+  <script type="module" src="/static/index.js?v=32"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -109,8 +109,8 @@
     <h2>新建复盘</h2>
     <div id="reviewGateCard" class="invite-guide-card" hidden>
       <div>
-        <strong>输入内测通行码后使用云端复盘</strong>
-        <p>「练习」与「资料」免登录即可使用；复盘与 AI 教练需凭专属内测通行码解锁。</p>
+        <strong>登录解锁云端复盘</strong>
+        <p>练习与资料无需登录。</p>
       </div>
       <button type="button" id="reviewGateBtn" class="primary">输入通行码</button>
     </div>
@@ -123,7 +123,7 @@
     </div>
     <form id="analysis">
       <label for="url">雀魂牌谱</label>
-      <textarea id="url" rows="4" required maxlength="4096" placeholder="粘贴雀魂分享链接或完整分享文字" spellcheck="false"></textarea>
+      <textarea id="url" rows="2" required maxlength="4096" placeholder="粘贴雀魂分享链接或完整分享文字" spellcheck="false"></textarea>
       <label for="actor">起始座位</label>
       <select id="actor">
         <option value="-1">自动识别</option><option value="0">东家</option>
@@ -136,18 +136,7 @@
   </section>
   <section class="card desk" id="desk" tabindex="-1">
     <div id="intro">
-      <div class="hero">
-        <div class="tiles" aria-hidden="true"><i>東</i><i>發</i><i>中</i></div>
-        <div class="eyebrow">MORTAL &nbsp; / &nbsp; AI COACH</div>
-        <h2>这一手，怎么打？</h2>
-        <p>从整场牌谱中挑出最值得回看的 6 个选择，<br>逐巡分析手牌、场况和攻守取舍。</p>
-      </div>
-      <div class="guide">
-        <h3>复盘报告包含</h3>
-        <p><b>01</b>整场评分、打法一致率与最终顺位</p>
-        <p><b>02</b>实际操作与 Mortal 推荐打法对比</p>
-        <p><b>03</b>AI 教练讲解与下一场训练建议</p>
-      </div>
+      <span>整场评分</span><span>逐巡对比</span><span>AI 教练建议</span>
     </div>
     <div id="progress" hidden aria-live="polite">
       <h2 id="stage"></h2><p id="elapsed"></p>
@@ -210,18 +199,19 @@
   <h3>应用与开源</h3>
   <button data-route="settings"><span data-icon="sliders"></span><span>外观与设置<small>切换昼夜，查看离线缓存</small></span></button>
   <button data-route="about"><span data-icon="crest"></span><span>关于 · 牌理集<small>隐私说明、项目源码与致谢</small></span></button>
-  <small>HAIRI SHU　/　PWA v31</small>
+  <small>HAIRI SHU　/　PWA v32</small>
 </dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="shell-heading"><strong id="settingsTitle">外观与设置</strong><button data-dismiss data-icon="close" aria-label="关闭设置"></button></div>
-  <fieldset><legend>界面主题</legend>
-    <label><input type="radio" name="appearance" value="system">跟随系统</label>
-    <label><input type="radio" name="appearance" value="light">晴空浅色</label>
-    <label><input type="radio" name="appearance" value="dark">夜空深色</label>
-  </fieldset>
-  <strong>离线缓存 · PWA v31</strong>
+  <div class="themes" role="radiogroup" aria-label="界面主题">
+    <label><input type="radio" name="appearance" value="system"><span aria-hidden="true" class="theme-preview system"></span>跟随系统</label>
+    <label><input type="radio" name="appearance" value="light"><span aria-hidden="true" class="theme-preview light"></span>晴空浅色</label>
+    <label><input type="radio" name="appearance" value="dark"><span aria-hidden="true" class="theme-preview dark"></span>夜空深色</label>
+  </div>
+  <div class="cache-info">
+  <strong>离线缓存 · PWA v32</strong>
   <p id="cacheStatus" role="status"></p>
-  <small>仅缓存应用资源。云端复盘和战绩查询需要联网。</small>
+  <small>仅缓存应用资源。云端复盘和战绩查询需要联网。</small></div>
 </dialog>
 <dialog id="gate">
   <form id="login">

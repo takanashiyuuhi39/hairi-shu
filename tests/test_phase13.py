@@ -197,9 +197,9 @@ def test_phase13_cache_v22_and_protected_files():
     turn_js = (ROOT / "static/turn_view.js").read_text("utf-8")
     index_js = (ROOT / "static/index.js").read_text("utf-8")
 
-    assert "/static/index.css?v=31" in html
-    assert "/static/index.js?v=31" in html
-    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
+    assert "/static/index.css?v=32" in html
+    assert "/static/index.js?v=32" in html
+    assert "const CACHE_NAME = 'mjai-shell-v32';" in sw
     assert len(DEPLOY_FILES) == 119
     assert "static/tiles_png/tiles_sprite.png" in DEPLOY_FILES
     assert "static/tiles_png/Haku.png" not in DEPLOY_FILES
