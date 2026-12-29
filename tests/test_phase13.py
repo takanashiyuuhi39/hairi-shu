@@ -197,10 +197,10 @@ def test_phase13_cache_v22_and_protected_files():
     turn_js = (ROOT / "static/turn_view.js").read_text("utf-8")
     index_js = (ROOT / "static/index.js").read_text("utf-8")
 
-    assert "/static/index.css?v=29" in html
-    assert "/static/index.js?v=29" in html
-    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
-    assert len(DEPLOY_FILES) == 110
+    assert "/static/index.css?v=31" in html
+    assert "/static/index.js?v=31" in html
+    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
+    assert len(DEPLOY_FILES) == 119
     assert "static/tiles_png/tiles_sprite.png" in DEPLOY_FILES
     assert "static/tiles_png/Haku.png" not in DEPLOY_FILES
     assert "!static/tiles_png/*.png" in (ROOT / ".gcloudignore").read_text("utf-8")
@@ -219,8 +219,10 @@ def test_phase13_cache_v22_and_protected_files():
     assert "复制（含AI推荐）" in turn_js
 
     guide_js = (ROOT / "static/guide_view.js").read_text("utf-8")
-    for token in ("Mortal", "Mikiri", "amae-koromo", "FluffyStuff/riichi-mahjong-tiles", "Gemini", "绝不介入实时对局"):
-        assert token in guide_js, f"Missing attribution token in guide_view.js: {token}"
+    assert 'renderCreditsCard' not in guide_js and 'guideCreditsCard' not in guide_js
+    about_js = (ROOT / "static/about_view.js").read_text("utf-8")
+    for token in ("qrcode-generator 2.0.4 (MIT)", "Mortal", "Mikiri", "amae-koromo", "FluffyStuff/riichi-mahjong-tiles", "Gemini", "绝不介入实时对局"):
+        assert token in about_js, f"Missing attribution token in about_view.js: {token}"
 
     proc = subprocess.run(
         ["git", "diff", "--name-only", "HEAD"],

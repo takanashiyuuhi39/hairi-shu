@@ -11,18 +11,20 @@ from deploy.pack_cloud_run import DEPLOY_FILES
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_phase7_4tab_nav_assets_and_allowlists():
+def test_phase7_nav_assets_and_allowlists():
     html = (ROOT / "index.html").read_text("utf-8")
-    for nav_id in ('id="navHome"', 'id="navTrainer"', 'id="navProfile"', 'id="navReview"', 'id="navGuide"'):
-        assert nav_id in html
+    nav = html.split('<nav class="app-nav"', 1)[1].split('</nav>', 1)[0]
+    expected = ['navTrainer', 'navProfile', 'navHome', 'navReview', 'navCard']
+    assert [part.split('"', 1)[0] for part in nav.split('id="')[1:]] == expected
+    assert 'data-route="guide"' in html and 'id="sideDrawer"' in html
     assert 'id="guideView"' in html
     assert 'id="guideRoot"' in html
     assert 'data-icon="book"' in html
-    assert "/static/index.css?v=29" in html
-    assert "/static/index.js?v=29" in html
+    assert "/static/index.css?v=31" in html
+    assert "/static/index.js?v=31" in html
 
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    assert "mjai-shell-v29" in sw
+    assert "mjai-shell-v31" in sw
     assert "/static/guide_data.js" in sw
     assert "/static/guide_view.js" in sw
 
@@ -34,7 +36,7 @@ def test_phase7_4tab_nav_assets_and_allowlists():
     assert "static/guide_data.js" in DEPLOY_FILES
     assert "static/guide_view.js" in DEPLOY_FILES
     assert "static/admin_view.js" in DEPLOY_FILES
-    assert len(DEPLOY_FILES) == 110
+    assert len(DEPLOY_FILES) == 119
 
     guide_view = (ROOT / "static/guide_view.js").read_text("utf-8")
     for label in ("新手向", "进阶向", "点数速查", "入门与役种", "术语速搜"):

@@ -1,3 +1,5 @@
+import { initShell, savedPage } from './app_shell.js';
+import { initAbout } from './about_view.js';
 import { readCode, writeCode, historyRecords, save, localMistakes, saveLocalMistakes } from './storage.js';
 import { createTurnView } from './turn_view.js';
 import { createHeqieView } from './heqie_view.js';
@@ -12,7 +14,7 @@ import { GRADE_META, extractPaipuUrl } from './review_parser.js';
 import { silentReadClipboard } from './clipboard_guard.js';
 
 const ACTIVE_TAB_KEY = 'mjai_active_tab';
-const VALID_APP_VIEWS = new Set(['home', 'trainer', 'profile', 'review', 'guide']);
+let checkingSession = true;
 
 function hydrateIcons(root = document) {
   for (const node of root.querySelectorAll('[data-icon]')) {
@@ -24,7 +26,7 @@ function hydrateIcons(root = document) {
 function readSavedTab() {
   try {
     const v = localStorage.getItem(ACTIVE_TAB_KEY);
-    return VALID_APP_VIEWS.has(v) ? v : 'home';
+    return savedPage(v);
   } catch {
     return 'home';
   }
@@ -32,7 +34,7 @@ function readSavedTab() {
 
 function writeSavedTab(view) {
   try {
-    if (VALID_APP_VIEWS.has(view)) localStorage.setItem(ACTIVE_TAB_KEY, view);
+    if (savedPage(view) === view) localStorage.setItem(ACTIVE_TAB_KEY, view);
   } catch {}
 }
 
@@ -244,11 +246,11 @@ function clearUserSessionState({ clearStoredCode = true, openGate = false, authM
   $('mistakeNote').textContent = '登录后可同步云端错题本，当前暂存于此浏览器';
   $('storageNote').textContent = '仅保存在此浏览器，最多 30 条';
   if (!$('report').hidden) show('intro');
+  profileView.reset();
   historyList();
   renderMistakes();
   turnView.refresh?.();
   if (!$('trainerView').hidden) heqieView.refreshMistakes();
-  profileView.reset();
   adminView.reset();
   closeAccountDialog();
   updateAuthUi();
@@ -375,13 +377,13 @@ const PRIMARY_VIEWS = {
   profile: 'profileView',
   review: 'reviewView',
   guide: 'guideView',
+  about: 'aboutView',
 };
 const PRIMARY_TABS = {
   home: 'navHome',
   trainer: 'navTrainer',
   profile: 'navProfile',
   review: 'navReview',
-  guide: 'navGuide',
 };
 
 function setActiveNavTab(tabKey) {
@@ -401,37 +403,53 @@ function switchAppView(view, trainerMode = 'efficiency', focusMistakeId = null, 
   for (const [key, id] of Object.entries(PRIMARY_VIEWS)) $(id).hidden = key !== target;
   if ($('labScoreView')) $('labScoreView').hidden = true;
   setActiveNavTab(target);
-  writeSavedTab(target);
-  if (target === 'home') homeView.show();
+  if (!opts.fromHistory && !opts.secondary) {
+    history.replaceState({ mjaiPage:target }, '');
+    writeSavedTab(target);
+  }
+  if (target === 'home') {
+    homeView.show();
+    const snapshot = profileView.snapshot();
+    if (isAuthed() && !snapshot.loaded && !snapshot.loading) profileView.load();
+  }
   if (target === 'trainer') heqieView.show(trainerMode, focusMistakeId);
   if (target === 'profile') profileView.load();
   if (target !== 'review') turnView.pause?.();
   if (target === 'review') checkClipboardForPaipu();
-  if (target === 'guide') guideView.show(opts);
+  if (target === 'guide') guideView.show();
   if (!skipScroll) window.scrollTo(0, 0);
 }
 
-function openLabScore({ pushHistory = true } = {}) {
-  currentAppView = 'lab-score';
+function openSubpage(view) {
+  if (view === currentAppView) return;
+  history.replaceState({ ...history.state, scroll:window.scrollY }, '');
+  history.pushState({ mjaiSubView:view }, '');
+  showSubpage(view);
+}
+
+function showSubpage(view) {
+  if (view !== 'lab-score') {
+    switchAppView(view, 'efficiency', null, false, { secondary:true });
+    return;
+  }
+  currentAppView = view;
   for (const id of Object.values(PRIMARY_VIEWS)) $(id).hidden = true;
   $('labScoreView').hidden = false;
-  setActiveNavTab('home');
+  setActiveNavTab(null);
   turnView.pause?.();
   photoScoreView.show();
   window.scrollTo(0, 0);
-  if (pushHistory) {
-    try {
-      window.history.pushState({ mjaiSubView: 'lab-score' }, '');
-    } catch {}
-  }
+}
+
+function leaveSubpage() {
+  if (history.state?.mjaiSubView) history.back();
+  else switchAppView('home');
 }
 
 window.addEventListener('popstate', e => {
-  if (e.state?.mjaiSubView === 'lab-score') {
-    openLabScore({ pushHistory: false });
-  } else if (currentAppView === 'lab-score') {
-    switchAppView('home', 'efficiency', null, false);
-  }
+  if (e.state?.mjaiSubView) showSubpage(e.state.mjaiSubView);
+  else switchAppView(savedPage(e.state?.mjaiPage), 'efficiency', null, true, { fromHistory:true });
+  window.scrollTo(0, e.state?.scroll || 0);
 });
 
 $('brandHome').onclick = () => switchAppView('home');
@@ -445,7 +463,7 @@ $('navHome').onclick = () => switchAppView('home');
 $('navReview').onclick = () => switchAppView('review');
 $('navTrainer').onclick = () => switchAppView('trainer', 'efficiency');
 $('navProfile').onclick = () => switchAppView('profile');
-$('navGuide').onclick = () => switchAppView('guide');
+$('navCard').onclick = () => openHairiCard();
 $('goRedo').onclick = () => switchAppView('trainer', 'mistakes');
 
 function switchTab(tab) {
@@ -548,13 +566,7 @@ const photoScoreView = createPhotoScoreView($('labScoreRoot'), {
   apiJson,
   isAuthed,
   openAuthGate: msg => openAuthGate(msg),
-  onBack: () => {
-    if (window.history.state?.mjaiSubView === 'lab-score') {
-      window.history.back();
-    } else {
-      switchAppView('home', 'efficiency', null, false);
-    }
-  },
+  onBack: leaveSubpage,
   setVisionBusy(busy) {
     visionBusy = Boolean(busy);
     if (!visionBusy && swReloadPending) {
@@ -579,26 +591,40 @@ async function openHairiCard(options) {
   }
 }
 
+function shellSnapshot() {
+  const snapshot = profileView.snapshot();
+  return { profile:snapshot.profile, error:snapshot.error,
+    pending:checkingSession || (isAuthed() && !snapshot.loaded && !snapshot.error) };
+}
+
+function bindFromShell() {
+  switchAppView('profile');
+  if (isAuthed()) profileView.openBinding();
+  else {
+    $('gate').addEventListener('close', () => {
+      if (isAuthed() && currentAppView === 'profile') profileView.openBinding();
+    }, { once:true });
+    openAuthGate('输入内测通行码后即可绑定好友 ID。');
+  }
+}
+
 const homeView = createHomeView($('homeRoot'), {
-  onCard: () => openHairiCard(),
+  onCard: openHairiCard,
   getMistakeCount: () => mistakes.length,
+  getSnapshot: shellSnapshot,
+  onBind: bindFromShell,
   getLatestReplay: () => {
-    const list = storageEnabled ? serverRows : rows;
+    const list = storageEnabled && serverRows.length ? serverRows : rows;
     return Array.isArray(list) && list.length > 0 ? list[0] : null;
   },
   onNavigate(view, trainerMode = 'efficiency') {
     switchAppView(view, trainerMode);
   },
-  onOpenLabScore() {
-    openLabScore({ pushHistory: true });
-  },
+  openSubpage,
   onOpenLatestReplay(row) {
     switchAppView('review');
-    if (storageEnabled && row.replay_id) openServerReplay(row.replay_id);
+    if (storageEnabled && serverRows.includes(row) && row.replay_id) openServerReplay(row.replay_id);
     else { note(); render(row, null, null, null, 'coach'); }
-  },
-  onOpenCredits() {
-    switchAppView('guide', 'efficiency', null, false, { scrollToCredits: true });
   },
 });
 
@@ -613,6 +639,7 @@ function getExistingReplayId(uuid, seat) {
 }
 
 const profileView = createProfileView($('profileRoot'), {
+  onSnapshot: () => { refreshDrawer(); if (currentAppView === 'home') homeView.refresh(); },
   onCard: (profile, scope) => openHairiCard({profile, scope}),
   hasReplay: () => Boolean(rows.length || serverRows.length || activeRow?.summary || extractPaipuUrl($('url').value)),
   apiJson,
@@ -779,7 +806,9 @@ async function loadServerData() {
   historyList();
   renderMistakes();
   if (!$('trainerView').hidden) heqieView.refreshMistakes();
-  if (!$('profileView').hidden) profileView.load();
+  if (currentAppView === 'profile' || (currentAppView === 'home' && !profileView.snapshot().loaded)) {
+    await profileView.load();
+  }
 }
 
 async function verify(value, { silent = false, fromInvite = false } = {}) {
@@ -922,7 +951,7 @@ function historyList() {
     open.append(time);
     open.onclick = () => {
       if (controller) return;
-      if (storageEnabled && row.replay_id) openServerReplay(row.replay_id);
+      if (storageEnabled && serverRows.includes(row) && row.replay_id) openServerReplay(row.replay_id);
       else { note(); render(row, null, null, null, 'coach'); }
     };
     const remove = document.createElement('button');
@@ -1166,6 +1195,15 @@ $('analysis').onsubmit = async e => {
   }
 };
 
+const refreshDrawer = initShell(openSubpage, shellSnapshot, () => {
+  const snapshot = profileView.snapshot();
+  if (isAuthed() && !snapshot.loaded && !snapshot.loading) profileView.load();
+}, () => {
+  const {profile, pending, error} = shellSnapshot();
+  if (profile || pending || error) switchAppView('profile');
+  else bindFromShell();
+});
+initAbout($('aboutView'), leaveSubpage);
 hydrateIcons();
 historyList();
 renderMistakes();
@@ -1175,11 +1213,10 @@ const sharedImported = consumeShareTarget();
 switchAppView(sharedImported ? 'review' : readSavedTab(), 'efficiency', null, true);
 window.hairiStartup.stop();
 const sessionWait = window.hairiWait('正在连接服务');
-if (inviteToken) {
-  verify(inviteToken, { silent: false, fromInvite: true }).finally(sessionWait.stop);
-} else if (code) {
-  verify(code, { silent: true }).finally(sessionWait.stop);
-} else {
-  // Check once silently in case the server runs in open local mode without ACCESS_CODE.
-  verify('', { silent: true }).finally(sessionWait.stop);
-}
+verify(inviteToken || code || '', { silent: !inviteToken, fromInvite: Boolean(inviteToken) })
+  .finally(() => {
+    sessionWait.stop();
+    checkingSession = false;
+    refreshDrawer(true);
+    if (currentAppView === 'home') homeView.refresh();
+  });

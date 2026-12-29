@@ -4,16 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#114b41">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1715">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F7FC">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1729">
   <meta name="mobile-web-app-capable" content="yes">
   <title>牌理集 · Hairi Shu</title>
   <style>
-    .load-notice{position:fixed;z-index:1000;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(90vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#103e36;color:#fff;border:1px solid #ffffff60;border-radius:14px;box-shadow:0 4px 20px #001b1940;font:500 14px/1.6 system-ui,sans-serif}
+    .load-notice{position:fixed;z-index:1000;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(90vw,420px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#182A46;color:#fff;border:1px solid #ffffff60;border-radius:14px;box-shadow:0 4px 20px #001b1940;font:500 14px/1.6 system-ui,sans-serif}
     .load-notice:has(~ .load-notice){display:none}
-    .load-notice button{background:#f4d88d;color:#103e36;border:none;border-radius:8px;white-space:nowrap;padding:8px 12px;font-weight:bold;cursor:pointer}
+    .load-notice button{background:#f4d88d;color:#182A46;border:none;border-radius:8px;white-space:nowrap;padding:8px 12px;font-weight:bold;cursor:pointer}
   </style>
   <script>
+    // Resolve the saved preference before the first paint.
+    try {
+      const preference = localStorage.getItem('hairi_appearance');
+      if (preference === 'light' || preference === 'dark') document.documentElement.dataset.appearance = preference;
+    } catch {}
+    if (!document.documentElement.dataset.appearance) {
+      document.documentElement.dataset.appearance = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
     // Start before the module graph loads. The notice is only mounted on slow paths.
     window.hairiWait = function (label) {
       const notice = document.createElement('div');
@@ -49,16 +57,18 @@
   <link rel="icon" href="/static/icon.svg">
   <link rel="apple-touch-icon" href="/static/icon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/static/index.css?v=29">
+  <link rel="stylesheet" href="/static/index.css?v=31">
   <link rel="stylesheet" href="/static/hairi_card.css">
+  <link rel="stylesheet" href="/static/app_shell.css?v=31">
   <script defer src="/static/vendor/marked.min.js"></script>
   <script defer src="/static/vendor/purify.min.js"></script>
-  <script type="module" src="/static/index.js?v=29"></script>
+  <script type="module" src="/static/index.js?v=31"></script>
 </head>
 <body>
 <header><div class="wrap">
-  <h1 id="brandHome" class="brand-home" role="button" tabindex="0" title="回到首页"><img src="/static/icon.svg" alt="" width="38" height="38">牌理集</h1>
-  <span class="beta">内测版</span>
+  <button id="menuBtn" aria-label="打开侧栏" aria-haspopup="dialog" aria-controls="sideDrawer" data-icon="menu"></button>
+  <h1 id="brandHome" class="brand-home" role="button" tabindex="0" title="回到首页"><span data-icon="crest"></span>牌理集</h1>
+
   <div class="header-auth">
     <button type="button" id="quotaPill" class="account-chip tabular" hidden aria-haspopup="dialog" aria-controls="accountDialog"></button>
     <button type="button" class="text" id="authBtn">内测登录</button>
@@ -66,10 +76,6 @@
 </div></header>
 <nav class="app-nav" aria-label="主导航">
   <div class="wrap app-nav-inner">
-    <button type="button" id="navHome" class="nav-tab active" aria-current="page">
-      <span class="nav-ic" data-icon="home"></span>
-      <span class="nav-label">首页</span>
-    </button>
     <button type="button" id="navTrainer" class="nav-tab">
       <span class="nav-ic" data-icon="practice"></span>
       <span class="nav-label">练习</span>
@@ -78,13 +84,17 @@
       <span class="nav-ic" data-icon="stats"></span>
       <span class="nav-label">战绩</span>
     </button>
+    <button type="button" id="navHome" class="nav-tab active" aria-current="page">
+      <span class="nav-ic" data-icon="crest"></span>
+      <span class="nav-label">首页</span>
+    </button>
     <button type="button" id="navReview" class="nav-tab">
       <span class="nav-ic" data-icon="review"></span>
       <span class="nav-label">复盘</span>
     </button>
-    <button type="button" id="navGuide" class="nav-tab">
-      <span class="nav-ic" data-icon="book"></span>
-      <span class="nav-label">资料</span>
+    <button type="button" id="navCard" class="nav-tab" aria-haspopup="dialog">
+      <span class="nav-ic" data-icon="card"></span>
+      <span class="nav-label">出卡</span>
     </button>
   </div>
 </nav>
@@ -188,6 +198,31 @@
 <section id="guideView" class="wrap guide-shell" hidden>
   <div id="guideRoot"></div>
 </section>
+<section id="aboutView" class="wrap about-shell" hidden></section>
+<dialog id="sideDrawer" aria-labelledby="drawerTitle">
+  <div class="shell-heading"><strong id="drawerTitle">雀士终端</strong><button data-dismiss data-icon="close" aria-label="关闭侧栏"></button></div>
+  <button id="drawerPlayer" data-route="player">
+    <span data-icon="crest"></span><span><strong></strong><small></small></span>
+  </button>
+  <h3>实用工具</h3>
+  <button data-route="guide"><span data-icon="book"></span><span>资料专区<small>点数速查、役种与术语</small></span></button>
+  <button data-route="lab-score"><span data-icon="camera"></span><span>拍照算点 <b class="gold-tag">LAB</b><small>识别手牌，核对符数与番数</small></span></button>
+  <h3>应用与开源</h3>
+  <button data-route="settings"><span data-icon="sliders"></span><span>外观与设置<small>切换昼夜，查看离线缓存</small></span></button>
+  <button data-route="about"><span data-icon="crest"></span><span>关于 · 牌理集<small>隐私说明、项目源码与致谢</small></span></button>
+  <small>HAIRI SHU　/　PWA v31</small>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="shell-heading"><strong id="settingsTitle">外观与设置</strong><button data-dismiss data-icon="close" aria-label="关闭设置"></button></div>
+  <fieldset><legend>界面主题</legend>
+    <label><input type="radio" name="appearance" value="system">跟随系统</label>
+    <label><input type="radio" name="appearance" value="light">晴空浅色</label>
+    <label><input type="radio" name="appearance" value="dark">夜空深色</label>
+  </fieldset>
+  <strong>离线缓存 · PWA v31</strong>
+  <p id="cacheStatus" role="status"></p>
+  <small>仅缓存应用资源。云端复盘和战绩查询需要联网。</small>
+</dialog>
 <dialog id="gate">
   <form id="login">
     <div class="gate-head">

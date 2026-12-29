@@ -81,8 +81,8 @@ def test_dark_mode_meta_css_and_sw_version():
     sw = (ROOT / "static" / "sw.js").read_text(encoding="utf-8")
 
     assert '<meta name="color-scheme" content="light dark">' in html
-    assert 'media="(prefers-color-scheme: light)" content="#114b41"' in html
-    assert 'media="(prefers-color-scheme: dark)" content="#0e1715"' in html
+    assert 'media="(prefers-color-scheme: light)" content="#F3F7FC"' in html
+    assert 'media="(prefers-color-scheme: dark)" content="#0D1729"' in html
 
     assert "color-scheme:light dark" in css
     assert "@media(prefers-color-scheme:dark)" in css
@@ -90,4 +90,4 @@ def test_dark_mode_meta_css_and_sw_version():
     assert ".tile img{color-scheme:light;" in css
     assert "--chart-line:#4fd1b0" in css
 
-    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
+    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw

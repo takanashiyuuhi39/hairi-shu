@@ -187,24 +187,43 @@ def test_phase14_vision_endpoint_auth_magic_size_quota_rollback_and_rate_limit(t
 def test_phase14_5tab_allowlists_and_protected_files():
     html = (ROOT / "index.html").read_text("utf-8")
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    css = (ROOT / "static/index.css").read_text("utf-8")
+    css = (ROOT / "static/app_shell.css").read_text("utf-8")
 
-    for nav_id in ('id="navHome"', 'id="navTrainer"', 'id="navProfile"', 'id="navReview"', 'id="navGuide"'):
-        assert nav_id in html
+    nav = html.split('<nav class="app-nav"', 1)[1].split('</nav>', 1)[0]
+    expected = ['navTrainer', 'navProfile', 'navHome', 'navReview', 'navCard']
+    assert [part.split('"', 1)[0] for part in nav.split('id="')[1:]] == expected
+    assert 'data-route="guide"' in html and 'id="sideDrawer"' in html
     assert 'id="homeView" class="wrap home-shell">' in html
     assert 'id="labScoreView" class="wrap lab-score-shell" hidden' in html
-    assert "/static/index.css?v=29" in html
-    assert "/static/index.js?v=29" in html
+    assert "/static/index.css?v=31" in html
+    assert "/static/index.js?v=31" in html
 
-    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
+    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
     assert "/static/home_view.js" in sw
     assert "/static/photo_score_view.js" in sw
     assert "/static/tiles_png/tiles_sprite.png?v=26" in sw
+    assert "/static/app_shell.css?v=31" in html
     assert "repeat(5,minmax(0,1fr))" in css
+    assert "env(safe-area-inset-bottom" in css and "padding-bottom:var(--clearance)" in css
 
     assert "static/home_view.js" in DEPLOY_FILES
     assert "static/photo_score_view.js" in DEPLOY_FILES
-    assert len(DEPLOY_FILES) == 110
+    assert len(DEPLOY_FILES) == 119
+    for family in ("display", "round", "maru"):
+        font = f"static/fonts/{family}.woff2"
+        license_file = f"static/fonts/{family}.LICENSE"
+        assert f"/{font}" in sw and f"fonts/{family}.woff2" in css
+        assert (ROOT / font).read_bytes().startswith(b"wOF2")
+        assert "SIL OPEN FONT LICENSE" in (ROOT / license_file).read_text("utf-8").upper()
+        for path in (font, license_file):
+            assert path in DEPLOY_FILES
+            for name in (".gcloudignore", ".dockerignore"):
+                assert f"!{path}" in (ROOT / name).read_text("utf-8").splitlines()
+    for asset in ("app_shell.js", "app_shell.css", "about_view.js"):
+        assert f"static/{asset}" in DEPLOY_FILES
+        assert f"/static/{asset}" in sw
+        for name in (".gcloudignore", ".dockerignore"):
+            assert f"!static/{asset}" in (ROOT / name).read_text("utf-8").splitlines()
 
     for name in (".gcloudignore", ".dockerignore"):
         lines = {ln.strip() for ln in (ROOT / name).read_text("utf-8").splitlines()}

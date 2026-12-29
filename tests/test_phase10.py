@@ -30,14 +30,14 @@ def test_phase10_cache_packaging_and_static_serving():
     gcloud = (ROOT / ".gcloudignore").read_text("utf-8")
     docker = (ROOT / ".dockerignore").read_text("utf-8")
 
-    assert "/static/index.css?v=29" in html
-    assert "/static/index.js?v=29" in html
-    assert "const CACHE_NAME = 'mjai-shell-v29';" in sw
+    assert "/static/index.css?v=31" in html
+    assert "/static/index.js?v=31" in html
+    assert "const CACHE_NAME = 'mjai-shell-v31';" in sw
     assert "'/static/sm2.js'" in sw
     assert "!static/sm2.js" in gcloud
     assert "!static/sm2.js" in docker
     assert "static/sm2.js" in DEPLOY_FILES
-    assert len(DEPLOY_FILES) == 110
+    assert len(DEPLOY_FILES) == 119
     assert all(not p.startswith("scripts/") for p in DEPLOY_FILES)
 
     cfg = Settings(access_code="owner-secret", storage_backend="none")

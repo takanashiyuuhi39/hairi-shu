@@ -316,41 +316,6 @@ export function createGuideView(container) {
     wrap.append(card);
   }
 
-  function renderCreditsCard(doc) {
-    const card = el(doc, 'section', 'card guide-card credits-card');
-    card.append(el(doc, 'h2', '', '关于、数据来源与开源致谢'));
-    const list = el(doc, 'div', 'credits-list');
-    const rows = [
-      [
-        'AI 复盘引擎',
-        '四麻半庄采用 Mortal（Equim-chan/Mortal，AGPL-3.0-or-later）；四麻东风与三麻采用 Mikiri（nanomena/mikiri，MIT License，推理权重遵循 Miai Model License 1.0）。',
-      ],
-      [
-        '战绩与牌谱数据源',
-        '雀魂官方公开只读统计接口（好友 ID 汇总统计）；雀魂牌谱屋（amae-koromo，SAPikachu，公开金/玉/王座牌谱与玉之间均值参考）。',
-      ],
-      [
-        '牌面素材、第三方库与题库',
-        '牌面 SVG 源自 FluffyStuff/riichi-mahjong-tiles（CC BY 4.0，本地 static/tiles/LICENSE 附 MIT 声明）；前端库使用 marked（MIT）、DOMPurify（Apache-2.0 / MPL-2.0）、i18next（MIT）；内置 100 道何切题库为本站原创（MIT，heqie_bank.js）。',
-      ],
-    ];
-    for (const [title, desc] of rows) {
-      const item = el(doc, 'div', 'credits-item');
-      item.append(el(doc, 'strong', 'credits-label', title), el(doc, 'p', 'credits-desc', desc));
-      list.append(item);
-    }
-    card.append(list);
-    card.append(
-      el(
-        doc,
-        'p',
-        'credits-disclaimer',
-        'AI 辅助与免责声明：「问 AI 教练」由 Gemini 通用模型基于引擎客观指标辅助翻译生成，并非神经网络内部真实归因。本站仅用于离线牌谱复盘与基础练习，绝不介入实时对局，与雀魂（Mahjong Soul）官方无任何隶属关系。'
-      )
-    );
-    return card;
-  }
-
   function renderAdvanced(doc, wrap) {
     renderResourceGroups(doc, wrap, ADVANCED_RESOURCE_GROUPS);
     wrap.append(el(doc, 'small', 'res-disclaimer', '外部资料链接均经连通性校验，仅作非商业学习导航；著作权归原作者或原站点所有。'));
@@ -395,21 +360,8 @@ export function createGuideView(container) {
       renderAdvanced(doc, wrap);
     }
 
-    const creditsCard = renderCreditsCard(doc);
-    creditsCard.id = 'guideCreditsCard';
-    wrap.append(creditsCard);
     container.append(wrap);
   }
 
-  return {
-    show(opts = {}) {
-      render();
-      if (opts && opts.scrollToCredits) {
-        const card = container.querySelector('#guideCreditsCard');
-        if (card && typeof card.scrollIntoView === 'function') {
-          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-    },
-  };
+  return { show: render };
 }

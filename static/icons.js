@@ -2,6 +2,9 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 
 // Minimal Lucide-style linear icon paths (24x24, stroke=currentColor, MIT/ISC style).
 const ICON_PATHS = {
+  menu: ['<path d="M3 5h18M3 12h13M3 19h18"/>'],
+  crest: ['<g transform="rotate(-10 11 12)"><rect x="4" y="3" width="13" height="18" rx="3"/><path d="M8 10h5v5H8zM10.5 7v11"/></g><path fill="currentColor" stroke="none" d="M19 0l1.2 3.8L24 5l-3.8 1.2L19 10l-1.2-3.8L14 5l3.8-1.2z"/>'],
+  card: ['<rect x="3" y="5" width="15" height="16" rx="3"/><path d="m8 4 10-2 3 13M10.5 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>'],
   home: ['<path d="M3 10.5 12 3l9 7.5"/>', '<path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>', '<path d="M9 21v-6h6v6"/>'],
   camera: ['<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>', '<circle cx="12" cy="13" r="3.5"/>'],
   image: ['<rect x="3" y="3" width="18" height="18" rx="2"/>', '<circle cx="9" cy="9" r="2"/>', '<path d="m21 15-5-5L5 21"/>'],

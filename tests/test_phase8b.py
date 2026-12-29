@@ -33,11 +33,11 @@ def test_phase8b_maka_board_and_coach_drawer_wiring():
     assert "@media(prefers-color-scheme:dark)" in css
 
     html = (ROOT / "index.html").read_text("utf-8")
-    assert "/static/index.css?v=29" in html
-    assert "/static/index.js?v=29" in html
+    assert "/static/index.css?v=31" in html
+    assert "/static/index.js?v=31" in html
 
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    assert "mjai-shell-v29" in sw
+    assert "mjai-shell-v31" in sw
 
     dockerfile = (ROOT / "Dockerfile").read_text("utf-8")
     assert "-p libriichi --lib" in dockerfile

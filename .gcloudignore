@@ -35,6 +35,17 @@ static/*
 !static/guide_view.js
 !static/admin_view.js
 !static/home_view.js
+!static/app_shell.js
+!static/app_shell.css
+!static/fonts/
+static/fonts/*
+!static/fonts/display.LICENSE
+!static/fonts/display.woff2
+!static/fonts/maru.LICENSE
+!static/fonts/maru.woff2
+!static/fonts/round.LICENSE
+!static/fonts/round.woff2
+!static/about_view.js
 !static/hairi_card.css
 !static/hairi_card.js
 !static/hairi_card_data.js

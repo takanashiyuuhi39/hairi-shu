@@ -292,7 +292,7 @@ def test_phase3a_dockerfile_allowlists_and_safetensors_hygiene():
         assert "!mikiri_reviewer.py" in lines
 
     sw = (ROOT / "static/sw.js").read_text("utf-8")
-    assert "mjai-shell-v29" in sw
+    assert "mjai-shell-v31" in sw
 
     deploy_sh = (ROOT / "deploy/cloud_shell_deploy.sh").read_bytes()
     assert b"\r" not in deploy_sh

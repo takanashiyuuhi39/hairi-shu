@@ -75,6 +75,7 @@ function formatWaitClock(sec, retryAtIso) {
 const SCOPE_ORDER = ['rank_all', 'room_1', 'room_2', 'room_3', 'room_4', 'room_5', 'friend'];
 
 export function createProfileView(root, deps) {
+  let loaded = false, requestId = 0;
   let state = {
     pool: 'pl4',
     scopeKey: 'rank_all',
@@ -124,6 +125,8 @@ export function createProfileView(root, deps) {
 
   function switchPool(nextPool) {
     if (nextPool === state.pool || state.busy) return;
+    loaded = false;
+    state.loading = false;
     state.pool = nextPool;
     state.scopeKey = 'rank_all';
     state.showAllRanks = false;
@@ -150,7 +153,10 @@ export function createProfileView(root, deps) {
 
   function applyServerPayload(data) {
     state.storageEnabled = Boolean(data.storage_enabled);
-    if (Object.hasOwn(data, 'profile')) state.profile = data.profile || null;
+    if (Object.hasOwn(data, 'profile')) {
+      state.profile = data.profile || null;
+      if (!state.loading) deps.onSnapshot?.();
+    }
     if (Object.hasOwn(data, 'mortal_trend')) state.mortalTrend = data.mortal_trend || null;
     if (typeof data.cooldown_sec === 'number') state.cooldownSec = data.cooldown_sec;
     if (typeof data.friend_cooldown_sec === 'number') state.friendCooldownSec = data.friend_cooldown_sec;
@@ -182,6 +188,8 @@ export function createProfileView(root, deps) {
   }
 
   function reset() {
+    ++requestId;
+    loaded = false;
     state.loading = false;
     state.busy = false;
     state.error = '';
@@ -205,17 +213,25 @@ export function createProfileView(root, deps) {
       return;
     }
     if (state.loading) return;
+    const id = ++requestId;
     state.loading = true;
     state.error = '';
     render();
     try {
       const data = await deps.apiJson(`/api/profile${poolQuery()}`);
+      if (id !== requestId) return;
+      loaded = true;
       applyServerPayload(data);
     } catch (err) {
+      if (id !== requestId) return;
       state.error = err?.message || '加载战绩失败，请稍后重试。';
     } finally {
-      state.loading = false;
-      render();
+      if (id === requestId) {
+        state.loading = false;
+        render();
+        if (sheetDialog?.open && !state.busy) renderSheetContent();
+        deps.onSnapshot?.();
+      }
     }
   }
 
@@ -878,5 +894,9 @@ export function createProfileView(root, deps) {
   }
 
   render();
-  return { load, refresh, reset };
+  return {
+    load, refresh, reset,
+    snapshot: () => ({ profile:state.profile, loaded, loading:state.loading, error:state.error }),
+    openBinding: () => openSheet('friend'),
+  };
 }
